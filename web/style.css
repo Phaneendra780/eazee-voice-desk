@@ -1,0 +1,58 @@
+:root {
+  --bg: #F4F6FA; --card: #FFFFFF; --ink: #14161C; --muted: #5E6573; --line: #E2E6EE;
+  --coral: #FF5B3A; --coral-soft: #FFF1EC; --teal: #19B39A; --amber: #F2A93B;
+  --font: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 14px 24px; background: var(--card); border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+.brand small { font-weight: 400; color: var(--muted); font-size: 13px; }
+.brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--coral); }
+.langs { display: flex; gap: 6px; }
+.langs button { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 7px 14px;
+  border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; }
+.langs button.is-on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.stage { display: grid; grid-template-columns: minmax(280px, 400px) 1fr; gap: 24px; max-width: 1100px;
+  margin: 24px auto; padding: 0 16px; }
+.bot-col { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.chat-col { display: flex; flex-direction: column; gap: 12px; min-height: 560px; }
+
+/* ---------- Eazee 3D stage (dark, like placeora's interview room) ---------- */
+.bot-stage { width: 100%; border-radius: 18px; background: radial-gradient(circle at 50% 35%, #232a3b, #0f1219 70%);
+  display: grid; place-items: center; padding: 10px 0; min-height: 300px; }
+.status { font-weight: 600; min-height: 24px; }
+.mic { width: 78px; height: 78px; border-radius: 50%; border: none; background: var(--coral); color: #fff;
+  cursor: pointer; display: grid; place-items: center; box-shadow: 0 8px 22px rgba(255, 91, 58, .35); }
+.mic.is-on { background: var(--teal); box-shadow: 0 8px 22px rgba(25, 179, 154, .35); }
+.mic:active { transform: scale(.97); }
+.handsfree { font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.typebox { display: flex; gap: 8px; width: 100%; }
+.typebox input { flex: 1; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font: inherit; }
+.typebox button { border: none; background: var(--ink); color: #fff; border-radius: 12px; padding: 0 16px; font: inherit; cursor: pointer; }
+.warn { font-size: 13px; color: #9A4A00; background: #FFF6E6; border-radius: 10px; padding: 8px 10px; margin: 0; }
+
+/* ---------- conversation ---------- */
+.log { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px;
+  display: flex; flex-direction: column; gap: 10px; overflow-y: auto; max-height: 62vh; }
+.msg { max-width: 82%; padding: 10px 14px; border-radius: 16px; line-height: 1.5; font-size: 15px; }
+.msg.user { align-self: flex-end; background: var(--ink); color: #fff; border-bottom-right-radius: 4px; }
+.msg.eazee { align-self: flex-start; background: var(--coral-soft); border-bottom-left-radius: 4px; }
+.msg .src { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
+.foot { display: flex; justify-content: space-between; }
+.link { background: none; border: none; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; }
+
+.ticket { background: #EAFBF6; border: 1px solid #9EE5D2; border-radius: 16px; padding: 14px 16px; }
+.ticket b { font-size: 18px; }
+.ticket p { margin: 6px 0 0; font-size: 14px; }
+
+@media (max-width: 760px) {
+  .stage { grid-template-columns: 1fr; margin: 16px auto; }
+  .chat-col { min-height: 0; }
+  .log { max-height: none; }
+  .bot-stage { min-height: 240px; }
+}

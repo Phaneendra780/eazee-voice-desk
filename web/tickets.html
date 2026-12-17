@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eazee tickets</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #F4F6FA; --card: #fff; --ink: #14161C; --muted: #5E6573; --line: #E2E6EE; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+    main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    h1 { font-size: 22px; } p.sub { color: var(--muted); margin-top: -8px; }
+    .t { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+    .t h2 { font-size: 16px; margin: 0 0 4px; } .meta { color: var(--muted); font-size: 13px; }
+    details { margin-top: 8px; font-size: 13px; } pre { white-space: pre-wrap; font-family: inherit; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Support team view</h1>
+    <p class="sub">Tickets Eazee raised from voice conversations (newest first).</p>
+    <div id="list">Loading…</div>
+  </main>
+  <script>
+    fetch('/api/tickets').then(r => r.json()).then(rows => {
+      const list = document.getElementById('list');
+      list.textContent = rows.length ? '' : 'No tickets yet.';
+      for (const t of rows) {
+        const d = document.createElement('div'); d.className = 't';
+        const h = document.createElement('h2'); h.textContent = t.number + ' · ' + t.summary;
+        const m = document.createElement('div'); m.className = 'meta';
+        m.textContent = `${t.name} · ${t.contact} · ${t.category} · spoke in ${t.lang} · ${new Date(t.created * 1000).toLocaleString()}`;
+        const p = document.createElement('p'); p.textContent = t.details;
+        const det = document.createElement('details');
+        const s = document.createElement('summary'); s.textContent = 'Full conversation';
+        const pre = document.createElement('pre'); pre.textContent = t.transcript;
+        det.append(s, pre); d.append(h, m, p, det); list.appendChild(d);
+      }
+    });
+  </script>
+</body>
+</html>

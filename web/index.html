@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eazee Voice Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot"></span> Eazee Voice Desk <small>for placeora students</small></div>
+    <div class="langs" role="radiogroup" aria-label="Language">
+      <button data-lang="en" class="is-on">English</button>
+      <button data-lang="te">తెలుగు</button>
+      <button data-lang="hi">हिन्दी</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="bot-col">
+      <!-- Eazee: the same 3D mascot as placeora's AI mock interview (mascot-src/ builds it into mascot.js). -->
+      <div class="bot-stage"><div id="eazee"></div></div>
+      <div id="status" class="status">Tap the mic and tell me your problem</div>
+
+      <button id="mic" class="mic" aria-label="Start talking">
+        <svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+      </button>
+      <label class="handsfree"><input type="checkbox" id="handsfree" checked> Keep listening after Eazee speaks</label>
+
+      <form id="typeForm" class="typebox">
+        <input id="typeInput" placeholder="Or type here…" autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+      <p id="warn" class="warn" hidden></p>
+    </section>
+
+    <section class="chat-col">
+      <div id="ticketCard" class="ticket" hidden></div>
+      <div id="log" class="log" aria-live="polite"></div>
+      <div class="foot">
+        <button id="restart" class="link">Start over</button>
+        <a class="link" href="/tickets" target="_blank">Support team view →</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/mascot.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "eazee-mascot",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "vite build" },
+  "dependencies": { "react": "18.3.1", "react-dom": "18.3.1", "three": "0.186.1" },
+  "devDependencies": { "vite": "5.4.11", "@vitejs/plugin-react": "4.3.4" }
+}
