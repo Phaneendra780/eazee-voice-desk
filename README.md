@@ -5,13 +5,11 @@ Students talk to **Eazee** (our bot) in **English, Telugu or Hindi**. Eazee answ
 and if it can't fix the problem it **raises a support ticket** with the student's name, contact and a summary,
 so the team can follow up. That ticket is the useful thing at the end of the conversation.
 
-**Live link:** _add after deploy_   **Video:** _add link_
-
 ## Who it's for, and why I picked it
 - placeora's students are mostly Tier 2/3 college students. Many are more comfortable *speaking* Telugu or Hindi than
   *typing* a support question in English, so they don't ask, and leave the tool when stuck (login codes, credits, missing scores).
 - Our existing help bot is text-only and English-only. Talking, in their own language, is the natural way for them to ask.
-- I picked an avatar (Option 2) because Eazee is already the friendly face students see in placeora's AI mock interview,
+- I picked an avatar because Eazee is already the friendly face students see in placeora's AI mock interview,
   so the help desk feels like the same helper, and the face shows clearly when it is listening, thinking or speaking.
 
 ## How it works
@@ -23,7 +21,7 @@ so the team can follow up. That ticket is the useful thing at the end of the con
 4. **Ticket** is saved to SQLite as `EZ-1001`, `EZ-1002`…, shown to the student, and listed at `/tickets` (support team view).
 5. **Browser speaks** the reply (`speechSynthesis`, sentence by sentence) while Eazee's mouth moves; then the mic opens again.
 
-## Trade-offs / what I deliberately left out
+## Trade-offs
 - **Browser speech, not a paid voice API:** free, no setup, works in Chrome/Edge. But voice quality depends on the device,
   and some phones have no Telugu voice (the reply is still shown on screen).
 - **Word-matching search, not a vector database:** 88 sections is small enough; easy to explain and debug.
@@ -35,10 +33,6 @@ so the team can follow up. That ticket is the useful thing at the end of the con
 - Typed messages re-opened the mic automatically. Fixed: the mic only re-opens if the student spoke last.
 - Telugu/Hindi questions found **no** guide sections (search only understood English words). Fixed with the keyword translation step.
 - Chrome stops long speech in the middle, so replies are spoken one sentence at a time.
-- _Add what broke when the other person tried it._
-
-## What the other person said / did
-_Fill in after a friend tries it._
 
 ## Next week, if I had more time
 - Show the student their ticket status, and let the team reply by voice/WhatsApp.
